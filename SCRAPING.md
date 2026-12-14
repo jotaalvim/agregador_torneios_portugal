@@ -53,6 +53,8 @@ FPX calendar index. These find the rest; details under [Sources](#sources).
 | `https://chess-results.com/fed.aspx?lan=10&fed=POR` (+ `&bdld1=N`), plain GET | the last ~50 updated tournaments per district, including ones that already started. Catches retitles such as "… - CANCELADO" (the Atmosfera M of 20/11/2026) that the "upcoming" scrape drops |
 | `https://portugalchesstour.fpx.pt/calendario/` event pages and `https://fpx.pt/site/destaques/1` | venues and organizers of PCT opens, and the season list with a ritmo code (CL/SR) per event: it caught Braga's 2027 open listed at 90 + 30 when the FPX says SR. Its links go to `/site/historico/<prova>/<edição>` pages, which may carry the season's regulation |
 | `https://www.montepio.org/?s=xadrez` | Montepio's Atmosfera M dates. Its pages say members only; the regulation on chess-results is what counts |
+| `http://gxalekhine.weebly.com/` | GX Alekhine (Lisboa) posts each tournament with its regulation PDF about ten days ahead: both Christmas events of 2026 (posted 8/12) |
+| `https://cxsintra.pt/dados/calendario.json` | CX Sintra's national calendar as public JSON (since 2026-12-14): ~250 events merged from chess-results, FPX and AXL, with time control, rounds, venue and round dates. Not a primary source, but a quick cross-check |
 | Regulation PDFs attached on chess-results (`UploadData.aspx?...`) | venue town, time control, start time, who may enter |
 
 Then re-check the [Dead ends](#dead-ends) table and date each row you looked at.
@@ -113,6 +115,14 @@ Recognise them and move on (as of 2026-11-25):
   So are the SXAAC's "Liga RedeMaior Engenharia" (Coimbra, team round robin of
   11 rounds, 28/11 to 05/06) and the "Torneio Interno Cine Clube Torres Novas"
   (its regulation says CCTN players only)
+- held, as of 2026-12-14: "I Torneio do Franco" (Mirandela) and "VII Torneio
+  de Natal das Torrinhas" (Loulé), which exist only on FIDE with no venue or
+  regulation; "Chocolate e Pipocas – Leça" and "I Torneio de Lentas AAUAv –
+  Federados" (Aveiro), whose chess-results pages don't say who may enter; and
+  AXRAA's "Torneio da Juventude", a season-long youth event under way since
+  31/10
+- the VII Torneio de Xadrez do Arunca (Soure, 01/05/2027): the maintainer
+  rejected it (#82). Don't send it again unless they ask
 
 The loose match can also be **wrong the other way**. On 2026-11-25 the ACXA's
 "Campeonato Distrital … Clássicas Individual Jovens/Veteranos" (Algarve, 19/12)
@@ -215,6 +225,11 @@ Nacional** PDF linked from `https://fpx.pt/site/nacional/calendario`
 (2026/27: `/site/public/uploads/regulamentos/Calendario-Nacional-2026-2027.pdf`,
 read it with `pdftotext -raw`; `-layout` scrambles the rows), which agrees
 with the date on the calendar index. Check every national date against it.
+**But the PDF is only refreshed occasionally** (still "Atualização a 22 de setembro
+de 2026" on 2026-12-14). A newer event regulation beats it. The Mestres/Honra
+regulations of 27/11 moved the start to 17/12 at the Hotel Pombalense in Pombal.
+The event page, chess-results and the FPX iCal agreed. The PDF and FIDE still
+said 18/12.
 The same pages also link old regulations as placeholders (`RegCNRE21-22`,
 `Reg-CNAmador_23-24`); leave `regulation_url` empty until the season's own is
 out. Several championships share a day under near-identical titles (Feminino
@@ -266,7 +281,7 @@ parts are public and carried tournaments that no other source had yet:
   carried `DTSTAMP 20260929`, and nothing was listed between 12 November and
   the national events of December, although the open-tournament list had
   several. On 2026-11-20 it was updating again (`DTSTAMP` up to 20261117, and
-  20261121 on 2026-11-25) but
+  20261121 on 2026-11-25, 20261213 on 2026-12-14) but
   still sparse, with a year typo (Supertaça AXDC on 2027-11-21). Use the list
   as the primary source and the feed as a backup.
 - **Regulations:** `/provas/regulamentos/<DIST>_<season end>_<code>.pdf` for
@@ -408,6 +423,18 @@ Things that have actually gone wrong.
   tournament is still called "Torneio de Outubro" on chess-results (its
   regulation calls the series "Encontrão"). `gaps.py` then offers it as a date
   change to the October entry, which was already played.
+- **"KO" in a chess-results time control means no increment,** not
+  knockout: GDC Casquilhos' "15' KO" is a Swiss at 15 + 0. Check the
+  regulation before calling an event an elimination.
+- **A chess-results "parent" can be empty.** The ACXA youth championship's
+  `tnr1550124` had 0 players. The real groups are separate pages, linked
+  from each other (`tnr1550912/3/4`). Link the biggest group and name the
+  others in the description.
+- **AX Lisboa's summary pages lag behind its event pages.** On 2026-12-14
+  the "Distritais de Clássicas" page (last edited 21/09) still had the Feminino
+  on 19–27/12 at the AXL seat. The event page and the iCal entry (both edited
+  that day) had moved it to 04–17/01/2027 at ADRC Mata de Benfica. Believe the
+  event page and the feed's newest `DTSTAMP`.
 - **"Escolar" in a chess-results title is a hint, not a verdict.** SCP
   Alcântara's "Torneio Escolar Sub 08 a Sub 12" is the youth section of an
   open event, and the Gulbenkian (Braga) event is labelled "Torneio Escolar"
@@ -434,31 +461,30 @@ offering both.
 
 ## Dead ends
 
-Every row was re-checked on 2026-11-04 unless it carries another date
-(rows marked 2026-11-20 were re-checked that day). Skip
-them unless you have reason to think they changed.
+Every row was re-checked on 2026-12-14. Skip them unless you have reason to
+think they changed.
 
 | Source | State |
 | --- | --- |
-| chessmanager.com | tournament search still returns 403 to scripts |
-| tornelo.com, chess.com/events, lichess broadcasts | nothing for Portugal OTB; tornelo is a JavaScript shell with no listings; lichess's `/api/broadcast` only had the Lagos open |
-| chess-calendar.eu | only re-lists chess-results and FIDE |
+| chessmanager.com | tournament search still returns 403 (a Cloudflare challenge) to scripts and to WebFetch |
+| tornelo.com, chess.com/events, lichess broadcasts | nothing for Portugal OTB; tornelo is a JavaScript shell with no listings; lichess's `/api/broadcast` and `/api/broadcast/search?q=Portugal` list only past events (the Portimão Europeans, CD Porto, the Funchal open) |
+| chess-calendar.eu, ajedrezenmadrid.com | only re-list chess-results, FIDE and fpx.pt; ajedrezenmadrid.com carries ART's monthly rápidas (Telheiras) |
 | clubes.fpx.pt | login-only, **except** the open-tournament list, the iCal feed and regulation files by exact name (see Sources); `/listagens/` and `/provas/*/` directory listings are 403 (2026-11-01) |
-| axaveiro.pt | resolves again, but is a "Página em construção" placeholder with no iCal |
-| xadrez64.com | DNS resolves, connection times out |
+| axaveiro.pt | NXDOMAIN again; the placeholder is gone |
+| xadrez64.com | resolves and answers, but only with a hosting panel's "website has been stopped" page |
 | axbraga.weebly.com | last updated 2018 |
-| axporto.weebly.com | calendar stops at 2024/25; AXP's 2026/27 regulations are on clubes.fpx.pt |
+| axporto.weebly.com | newest post 14/10/2024; AXP's 2026/27 regulations are on clubes.fpx.pt |
 | gxp.pt | JavaScript shell; the GXP circuit regulation is attached to its chess-results pages |
-| lecachessopen.com, espacomusas.pt, art-telheiras.pt | no Events Calendar iCal (404), nothing upcoming |
+| lecachessopen.com, espacomusas.pt, art-telheiras.pt | no Events Calendar iCal (404), nothing upcoming. Other sites tried for that feed with no result: seixaliada.pt, atv.pt, funchalchessopen.com, lagoschessopen.com, axp.pt (403) |
 | academiaxadrezmaia.pt, gdblxadrez.pt, maiachessopen.com | domains do not resolve; the Academia de Xadrez da Maia posts its regulations on chess-results |
-| Web search (postal.pt, viralagenda.com, montepio.org) | re-checked 2026-11-25: nothing new; Montepio lists an "Edição de Rápidas" on 18/12, marked **Cancelado** and for members (Atmosfera M, Rua Castilho 5), with no chess-results page yet. Earlier (2026-11-12): the search tool is US-centric and returns Brazilian events for Portuguese queries. Mostly past editions, but worth one pass: postal.pt carried the Alte open (14/11) and Viral Agenda's `/pt/tags/xadrez` the FNAC Aveiro event (7/11) before anywhere else but chess-results. Montepio's "Atmosfera M" rápidas are **not** members-only: they are on chess-results with an open section and a FIDE-rated one, one entry (2026-11-01) |
+| Web search (postal.pt, viralagenda.com, montepio.org) | 2026-12-14: nothing upcoming; the Montepio 18/12 rápidas still say **Cancelado**. 2026-11-25: Montepio lists an "Edição de Rápidas" on 18/12, marked **Cancelado** and for members (Atmosfera M, Rua Castilho 5), with no chess-results page yet. Earlier (2026-11-12): the search tool is US-centric and returns Brazilian events for Portuguese queries. Mostly past editions, but worth one pass: postal.pt carried the Alte open (14/11) and Viral Agenda's `/pt/tags/xadrez` the FNAC Aveiro event (7/11) before anywhere else but chess-results. Montepio's "Atmosfera M" rápidas are **not** members-only: they are on chess-results with an open section and a FIDE-rated one, one entry (2026-11-01) |
 | ACXA (Algarve), AXRAA (Açores) | no site, no 2026/27 calendar; ACXA's championship regulation is on clubes.fpx.pt |
-| AXRAM (Madeira) | has a site now, `https://www.axram.org/`, but its calendar is a 2025/26 image; `blog-feed.xml` is the cheap check, newest post 19/02/2026 (2026-11-25) |
-| cxsintra.pt | its calendar embeds a Google "import" calendar: no public ICS, the embed needs a Google login. CX Sintra posts its regulations on chess-results (2026-11-20) |
-| galitos.pt, axm.pt | nothing for club tournaments ("Eventos: em breve"; axm.pt is the Maia Chess Festival site). Galitos' Future Masters stages appear only on chess-results, created about a week before by `fpxaveiro` (2026-11-20) |
-| Regional press | barlavento.sapo.pt no longer connects, use `https://www.barlavento.pt/?s=xadrez`; Diário do Minho's search is `https://www.diariodominho.pt/search?search=xadrez`; dnoticias.pt, Açoriano Oriental and Diário do Alentejo have no usable search. Nothing upcoming (2026-11-20) |
-| AXDC, Leiria, Guarda, Castelo Branco, Santarém | no site or calendar found |
-| Municipal agendas, juntas de freguesia, local press | almost nothing; not worth a sweep. Matosinhos' sports agenda did list the GD Basquete de Leça open (2026-10-17) |
+| AXRAM (Madeira) | has a site now, `https://www.axram.org/`, but its calendar is a 2025/26 image; `blog-feed.xml` is the cheap check, newest post still 19/02/2026 |
+| cxsintra.pt | rebuilt on 2026-12-14: no ICS, but `calendario.html` now loads a public JSON (see the manual-source table). The monthly Encontrão (first Friday, 20h30, 10 + 2) has its own page and sign-up form; the regulations stay on chess-results |
+| galitos.pt, axm.pt | nothing for club tournaments ("Eventos: em breve"; axm.pt is still the 2026 Maia Chess Festival site). Galitos' Future Masters stages appear only on chess-results, created about a week before by `fpxaveiro` |
+| Regional press | barlavento.sapo.pt no longer connects, use `https://www.barlavento.pt/?s=xadrez`; Diário do Minho's search is `https://www.diariodominho.pt/search?search=xadrez`; dnoticias.pt, Açoriano Oriental and Diário do Alentejo have no usable search. Nothing upcoming |
+| AXDC, Leiria, Guarda, Castelo Branco, Santarém | no site or calendar found; guessed domains (axcoimbra.pt, axleiria.pt, axcb.pt, acxa.pt, …) don't resolve. AXCB posts its championships on chess-results |
+| Municipal agendas, juntas de freguesia, local press | almost nothing; not worth a sweep. Matosinhos' sports agenda did list the GD Basquete de Leça open (2026-10-17), but not its 20/12 event |
 
 **No longer a dead end: AX Setúbal.** `https://www.axsetubal.pt/calendarios.html`
 lists the whole season row by row with its "última atualização" date — the
@@ -466,7 +492,7 @@ lists the whole season row by row with its "última atualização" date — the
 gives no time controls: the previous season's regulations
 (`clubes.fpx.pt/provas/regulamentos/SET_<year>_<code>.pdf`) do. It also
 explains the PDF's misaligned table: morning and afternoon events share a
-date. Still no iCal feed. On 2026-11-12, 2026-11-20 and 2026-11-25 it still said "última
+date. Still no iCal feed. On 2026-11-12, 2026-11-20, 2026-11-25 and 2026-12-14 it still said "última
 atualização: 01/10/2026" — but the association posts each regulation earlier:
 on chess-results (venue, sections) and on clubes.fpx.pt (`SET_2027_CDSRE`,
 `SET_2027_CDJSRE`, linked from *Provas regionais*). That is where the venues
